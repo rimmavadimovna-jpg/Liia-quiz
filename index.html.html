@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Town Quiz</title>
+  <style>
+    :root{
+      --bg:#f6fbff;
+      --card:#ffffff;
+      --ink:#1f2d3d;
+      --accent:#5b7cfa;
+      --accent2:#7c4dff;
+      --good:#1b9c5a;
+      --bad:#d64545;
+      --soft:#e9f0ff;
+      --line:#d7e1f3;
+      --warn:#fff5d9;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#eef8ff 0%,#f7f3ff 100%);color:var(--ink)}
+    .wrap{max-width:980px;margin:0 auto;padding:24px}
+    .hero{background:linear-gradient(135deg,#5b7cfa,#7c4dff);color:#fff;border-radius:24px;padding:24px 22px;box-shadow:0 12px 30px rgba(91,124,250,.2)}
+    .hero h1{margin:0 0 10px;font-size:32px}
+    .hero p{margin:6px 0;line-height:1.45;font-size:17px}
+    .badge{display:inline-block;background:rgba(255,255,255,.18);padding:8px 12px;border-radius:999px;margin:6px 8px 0 0;font-size:14px}
+    .section{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;margin-top:18px;box-shadow:0 8px 22px rgba(55,84,170,.06)}
+    h2{margin:0 0 14px;font-size:24px}
+    h3{margin:0 0 10px;font-size:19px}
+    .note{background:var(--warn);border-radius:16px;padding:12px 14px;margin:12px 0 0;font-size:15px}
+    .grid{display:grid;gap:14px}
+    .grid.two{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .q{padding:16px;border:2px solid var(--line);border-radius:18px;background:#fcfdff}
+    .q label{display:block;font-weight:700;margin-bottom:10px;line-height:1.4}
+    .small{font-size:14px;color:#53627a;font-weight:400}
+    input[type=text], select{
+      width:100%;padding:12px 14px;border:2px solid #cdd8f1;border-radius:14px;font-size:17px;outline:none;
+    }
+    input[type=text]:focus, select:focus{border-color:var(--accent)}
+    .options{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .option{border:2px solid #cfd9ef;background:#fff;border-radius:999px;padding:10px 14px;cursor:pointer;font-weight:700}
+    .option.selected{background:var(--soft);border-color:var(--accent);color:#2947c7}
+    .result{margin-top:10px;font-weight:700;min-height:22px}
+    .good{color:var(--good)}
+    .bad{color:var(--bad)}
+    .controls{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+    button{border:none;border-radius:14px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer}
+    .check{background:var(--accent);color:#fff}
+    .reset{background:#e9eefc;color:#2947c7}
+    .pill{display:inline-block;background:#eef3ff;border:2px solid #d7e2ff;border-radius:999px;padding:7px 12px;font-weight:700;margin:4px 6px 0 0}
+    .scorebox{position:sticky;bottom:14px;background:#10204e;color:#fff;border-radius:18px;padding:14px 18px;margin-top:18px;box-shadow:0 12px 30px rgba(16,32,78,.25)}
+    .scorebox strong{font-size:22px}
+    .muted{color:#cdd8ff}
+    .inline-input{display:inline-block;min-width:130px;max-width:200px;vertical-align:middle;margin:0 6px}
+    .emoji{font-size:24px;margin-right:8px}
+    .footer{font-size:14px;color:#5d6b81;text-align:center;padding:20px 0 8px}
+    @media (max-width:640px){
+      .hero h1{font-size:26px}
+      .wrap{padding:14px}
+      .section{padding:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Квиз: My Town</h1>
+      <p>Интерактивный тренажёр по словам и фразам из учебника. Я отдельно усилил темы, где были ошибки: <b>post office</b>, <b>swimming pool</b>, <b>hospital</b>, <b>restaurant</b>, предлоги места, фразы для directions и формы <b>was / were</b>.</p>
+      <div>
+        <span class="badge">слова</span>
+        <span class="badge">предлоги</span>
+        <span class="badge">fill in the gaps</span>
+        <span class="badge">spelling</span>
+        <span class="badge">directions</span>
+        <span class="badge">past simple of be</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>1. Places in town</h2>
+      <div class="grid two">
+        <div class="q">
+          <label><span class="emoji">📮</span>Где можно отправить письмо?<br><span class="small">Напиши по-английски.</span></label>
+          <input type="text" data-answer="post office" />
+          <div class="result"></div>
+        </div>
+        <div class="q">
+          <label><span class="emoji">🏊</span>Где можно плавать и нырять?<br><span class="small">Напиши полностью, не одно слово.</span></label>
+          <input type="text" data-answer="swimming pool" />
+          <div class="result"></div>
+        </div>
+        <div class="q">
+          <label><span class="emoji">🏥</span>Где работают врачи?</label>
+          <input type="text" data-answer="hospital" />
+          <div class="result"></div>
+        </div>
+        <div class="q">
+          <label><span class="emoji">🍽️</span>Где можно поужинать?</label>
+          <input type="text" data-answer="restaurant" />
+          <div class="result"></div>
+        </div>
+        <div class="q">
+          <label><span class="emoji">🎭</span>Где можно смотреть актёров?</label>
+          <input type="text" data-answer="theatre" />
+          <div class="result"></div>
+        </div>
+        <div class="q">
+          <label><span class="emoji">🏦</span>Где можно получить деньги?</label>
+          <input type="text" data-answer="bank" />
+          <div class="result"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>2. Найди правильное написание</h2>
+      <div class="grid two">
+        <div class="q mcq" data-answer="post office">
+          <label>Выбери слово без ошибок:</label>
+          <div class="options">
+            <button class="option" type="button">post ofice</button>
+            <button class="option" type="button">post office</button>
+            <button class="option" type="button">past office</button>
+          </div>
+          <div class="result"></div>
+        </div>
+        <div class="q mcq" data-answer="swimming pool">
+          <label>Выбери слово без ошибок:</label>
+          <div class="options">
+            <button class="option" type="button">swiming pool</button>
+            <button class="option" type="button">swimming pool</button>
+            <button class="option" type="button">swimming pol</button>
+          </div>
+          <div class="result"></div>
+        </div>
+        <div class="q mcq" data-answer="hospital">
+          <label>Выбери слово без ошибок:</label>
+          <div class="options">
+            <button class="option" type="button">hospital</button>
+            <button class="option" type="button">hospitale</button>
+            <button class="option" type="button">hospitel</button>
+          </div>
+          <div class="result"></div>
+        </div>
+        <div class="q mcq" data-answer="restaurant">
+          <label>Выбери слово без ошибок:</label>
+          <div class="options">
+            <button class="option" type="button">restorant</button>
+            <button class="option" type="button">restaurant</button>
+            <button class="option" type="button">restaurent</button>
+          </div>
+          <div class="result"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>3. Предлоги места</h2>
+      <p>Особое внимание: <span class="pill">in front of</span><span class="pill">next to</span><span class="pill">between</span><span class="pill">opposite</span><span class="pill">behind</span><span class="pill">near</span></p>
+      <div class="grid two">
+        <div class="q">
+          <label>The bus stop is <span class="small">(перед стадионом)</span>.</label>
+          <input type="text" data-answer="in front of" />
+          <div class="result"></div>
+        </div>
+        <div class="q">
+          <label>The café is <span class="small">(рядом со stadium)</span>.</label>
+          <input type="text" data-answer="next to" />
+          <div class="result"></div>
+        </div>
+        <div class="q">
+          <label>The museum is <span class="small">(между café and library)</span>.</label>
+          <input type="text" data-answer="between" />
+          <div class="result"></div>
+        </div>
+        <div class="q">
+          <label>The park is <span class="small">(напротив café)</span>.</label>
+          <input type="text" data-answer="opposite" />
+          <div class="result"></div>
+        </div>
+        <div class="q">
+          <label>The houses are <span class="small">(за park)</span>.</label>
+          <input type="text" data-answer="behind" />
+          <div class="result"></div>
+        </div>
+        <div class="q mcq" data-answer="near">
+          <label>Выбери правильный предлог:<br><span class="small">I live ___ the park.</span></label>
+          <div class="options">
+            <button class="option" type="button">near</button>
+            <button class="option" type="button">between</button>
+            <button class="option" type="button">behind of</button>
+          </div>
+          <div class="result"></div>
+        </div>
+      </div>
+      <div class="note">Подсказка: <b>between</b> = между двумя объектами, <b>opposite</b> = напротив, <b>next to</b> = рядом, <b>behind</b> = за, <b>in front of</b> = перед.</div>
+    </div>
+
+    <div class="section">
+      <h2>4. Grammar: was / were / wasn’t / weren’t</h2>
+      <div class="grid two">
+        <div class="q">
+          <label>There <span class="inline-input"><input type="text" data-answer="were" /></span> some people in the park last night.</label>
+          <div class="result"></div>
+        </div>
+        <div class="q">
+          <label>The children <span class="inline-input"><input type="text" data-answer="weren't" /></span> at school last week.</label>
+          <div class="result"></div>
+        </div>
+        <div class="q">
+          <label>There <span class="inline-input"><input type="text" data-answer="wasn't" /></span> any milk in the fridge yesterday.</label>
+          <div class="result"></div>
+        </div>
+        <div class="q">
+          <label>Martha <span class="inline-input"><input type="text" data-answer="was" /></span> in London in 2015.</label>
+          <div class="result"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>5. Communication: asking for directions</h2>
+      <div class="grid">
+        <div class="q">
+          <label>Впиши пропущенные слова.</label>
+          <p>Excuse me. I’m looking for Newtown Bank.<br>
+          It’s <input type="text" class="inline-input" data-answer="on" /> Green Street.<br>
+          Is it <input type="text" class="inline-input" data-answer="far" /> ?<br>
+          No, it isn’t. Go <input type="text" class="inline-input" data-answer="straight" /> on, then turn left.<br>
+          Go <input type="text" class="inline-input" data-answer="past" /> the library and the bank is on the <input type="text" class="inline-input" data-answer="right" />.</p>
+          <div class="result"></div>
+        </div>
+        <div class="q mcq" data-answer="opposite">
+          <label>Выбери нужное слово:<br><span class="small">The bank is ___ the cinema.</span></label>
+          <div class="options">
+            <button class="option" type="button">opposite</button>
+            <button class="option" type="button">between</button>
+            <button class="option" type="button">straight</button>
+          </div>
+          <div class="result"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>6. Adjectives</h2>
+      <div class="grid two">
+        <div class="q mcq" data-answer="clean">
+          <label>Выбери правильное слово:<br><span class="small">My town is very ___ .</span></label>
+          <div class="options">
+            <button class="option" type="button">clen</button>
+            <button class="option" type="button">clean</button>
+            <button class="option" type="button">cleen</button>
+          </div>
+          <div class="result"></div>
+        </div>
+        <div class="q mcq" data-answer="modern">
+          <label>Выбери правильное слово:</label>
+          <div class="options">
+            <button class="option" type="button">modern</button>
+            <button class="option" type="button">modren</button>
+            <button class="option" type="button">moderin</button>
+          </div>
+          <div class="result"></div>
+        </div>
+        <div class="q mcq" data-answer="quiet">
+          <label>Выбери правильное слово:</label>
+          <div class="options">
+            <button class="option" type="button">quite</button>
+            <button class="option" type="button">quiet</button>
+            <button class="option" type="button">quyet</button>
+          </div>
+          <div class="result"></div>
+        </div>
+        <div class="q">
+          <label>Напиши слово по-английски: «интересный»</label>
+          <input type="text" data-answer="interesting" />
+          <div class="result"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="check" id="checkAll">Проверить весь квиз</button>
+      <button class="reset" id="resetAll">Начать заново</button>
+    </div>
+
+    <div class="scorebox" id="scoreBox">
+      <div>Результат: <strong>0 / 0</strong></div>
+      <div class="muted">После проверки появятся подсказки и правильные ответы.</div>
+    </div>
+
+    <div class="footer">Сделано по темам: places in town, prepositions, directions, adjectives, past simple of be.</div>
+  </div>
+
+  <script>
+    const normalize = (s) => s
+      .toLowerCase()
+      .trim()
+      .replace(/[’']/g, "'")
+      .replace(/\s+/g, ' ');
+
+    document.querySelectorAll('.mcq').forEach(card => {
+      card.querySelectorAll('.option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          card.querySelectorAll('.option').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+        });
+      });
+    });
+
+    function evaluateInput(input){
+      const expected = normalize(input.dataset.answer || '');
+      const val = normalize(input.value || '');
+      const result = input.closest('.q').querySelector('.result');
+      let correct = false;
+      if(expected === "weren't"){
+        correct = val === "weren't" || val === "werent";
+      } else if(expected === "wasn't"){
+        correct = val === "wasn't" || val === "wasnt";
+      } else {
+        correct = val === expected;
+      }
+      if(correct){
+        result.className = 'result good';
+        result.textContent = '✅ Верно!';
+      } else {
+        result.className = 'result bad';
+        result.textContent = '❌ Проверь написание. Правильно: ' + input.dataset.answer;
+      }
+      return correct;
+    }
+
+    function evaluateMCQ(card){
+      const selected = card.querySelector('.option.selected');
+      const result = card.querySelector('.result');
+      const expected = normalize(card.dataset.answer || '');
+      const val = selected ? normalize(selected.textContent) : '';
+      const correct = val === expected;
+      if(correct){
+        result.className = 'result good';
+        result.textContent = '✅ Верно!';
+      } else {
+        result.className = 'result bad';
+        result.textContent = '❌ Правильный ответ: ' + card.dataset.answer;
+      }
+      return correct;
+    }
+
+    function evaluateComposite(card){
+      const inputs = Array.from(card.querySelectorAll('input[data-answer]'));
+      const allCorrect = inputs.every(inp => {
+        const expected = normalize(inp.dataset.answer);
+        const val = normalize(inp.value);
+        return val === expected;
+      });
+      const result = card.querySelector('.result');
+      if(allCorrect){
+        result.className = 'result good';
+        result.textContent = '✅ Отлично! Все слова на месте.';
+      } else {
+        result.className = 'result bad';
+        result.textContent = '❌ Подумай ещё. Подсказка: on, far, straight, past, right.';
+      }
+      return {correct: inputs.filter(inp => normalize(inp.value) === normalize(inp.dataset.answer)).length, total: inputs.length};
+    }
+
+    function checkAll(){
+      let score = 0;
+      let total = 0;
+
+      document.querySelectorAll('.q').forEach(card => {
+        if(card.matches('.mcq')){
+          total += 1;
+          if(evaluateMCQ(card)) score += 1;
+        } else if(card.querySelectorAll('input[data-answer]').length > 1){
+          const composite = evaluateComposite(card);
+          score += composite.correct;
+          total += composite.total;
+        } else {
+          const input = card.querySelector('input[data-answer]');
+          if(input){
+            total += 1;
+            if(evaluateInput(input)) score += 1;
+          }
+        }
+      });
+
+      const box = document.getElementById('scoreBox');
+      box.innerHTML = `<div>Результат: <strong>${score} / ${total}</strong></div>` +
+        `<div class="muted">${score === total ? 'Супер! Всё верно 🎉' : score > total*0.75 ? 'Очень хорошо! Осталось чуть-чуть.' : 'Попробуй ещё раз: обрати внимание на spelling и prepositions.'}</div>`;
+      window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'});
+    }
+
+    function resetAll(){
+      document.querySelectorAll('input[type=text]').forEach(i => i.value = '');
+      document.querySelectorAll('.option').forEach(b => b.classList.remove('selected'));
+      document.querySelectorAll('.result').forEach(r => {r.textContent=''; r.className='result';});
+      document.getElementById('scoreBox').innerHTML = '<div>Результат: <strong>0 / 0</strong></div><div class="muted">После проверки появятся подсказки и правильные ответы.</div>';
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    document.getElementById('checkAll').addEventListener('click', checkAll);
+    document.getElementById('resetAll').addEventListener('click', resetAll);
+  </script>
+</body>
+</html>
